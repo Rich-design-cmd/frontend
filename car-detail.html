@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wirecar Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-sans text-gray-900 bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-gray-900 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-white text-2xl font-bold">Wirecars</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">History</a>
+                        <a href="cars.html" class="text-white bg-gray-700 px-3 py-2 rounded-md text-sm font-medium">Cars</a>
+                        <a href="events.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Events</a>
+                        <a href="garage.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Garage</a>
+                        <a href="forum.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Forum</a>
+                        <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">History</a>
+                <a href="cars.html" class="text-white bg-gray-700 block px-3 py-2 rounded-md text-base font-medium">Cars</a>
+                <a href="events.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="garage.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Garage</a>
+                <a href="forum.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Forum</a>
+                <a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Back Button -->
+    <section class="pt-24 pb-4 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="cars.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Gallery
+            </a>
+        </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="min-h-screen flex items-center justify-center">
+        <div class="text-center">
+            <i class="fas fa-spinner fa-spin text-4xl text-blue-600 mb-4"></i>
+            <p class="text-gray-600">Loading wirecar details...</p>
+        </div>
+    </div>
+
+    <!-- Car Detail Content -->
+    <div id="car-content" class="hidden">
+        <section class="py-12 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <div id="main-image" class="rounded-lg overflow-hidden shadow-2xl mb-4 h-96 bg-gray-200 flex items-center justify-center">
+                            <i class="fas fa-car text-6xl text-gray-400"></i>
+                        </div>
+                        <div id="thumbnail-gallery" class="grid grid-cols-4 gap-2"></div>
+                    </div>
+                    <div>
+                        <h1 id="car-title" class="text-4xl font-bold text-gray-900 mb-4"></h1>
+                        <div id="car-details" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="description-section" class="py-12 bg-gray-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">About This Wirecar</h2>
+                <div id="car-description" class="prose prose-lg max-w-none text-gray-700"></div>
+            </div>
+        </section>
+
+        <section id="blueprints-section" class="hidden py-12 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Blueprints</h2>
+                <a id="blueprints-link" href="#" target="_blank" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    <i class="fas fa-file-pdf mr-2"></i>View Blueprints
+                </a>
+            </div>
+        </section>
+
+        <section class="py-12 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">More Wirecars</h2>
+                <div id="related-cars" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Wirecars</h3>
+                    <p class="text-gray-400">Celebrating the art and culture of handmade wirecars worldwide.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="cars.html" class="text-gray-400 hover:text-white">Cars Gallery</a></li>
+                        <li><a href="events.html" class="text-gray-400 hover:text-white">Events</a></li>
+                        <li><a href="garage.html" class="text-gray-400 hover:text-white">Garage Wiki</a></li>
+                        <li><a href="forum.html" class="text-gray-400 hover:text-white">Forum</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <p class="text-gray-400 mt-4">Email: johnson@wirecars.org</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 Wirecars. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { carsAPI } from '../scripts/api.js';
+        const urlParams = new URLSearchParams(window.location.search);
+        const carId = urlParams.get('id');
+        if (!carId) window.location.href = 'cars.html';
+
+        async function loadCarDetails() {
+            try {
+                const car = await carsAPI.getById(carId);
+                document.getElementById('loading-state').classList.add('hidden');
+                document.getElementById('car-content').classList.remove('hidden');
+                document.getElementById('car-title').textContent = car.title;
+                document.title = `${car.title} - Wirecars`;
+
+                const mainImage = document.getElementById('main-image');
+                if (car.images && car.images.length > 0) {
+                    mainImage.innerHTML = `<img src="${car.images[0]}" alt="${car.title}" class="w-full h-full object-cover">`;
+                    const thumbnailGallery = document.getElementById('thumbnail-gallery');
+                    thumbnailGallery.innerHTML = car.images.map((img, index) => `
+                        <div class="cursor-pointer rounded overflow-hidden hover:opacity-75 transition">
+                            <img src="${img}" alt="View ${index + 1}" class="w-full h-20 object-cover" onclick="changeMainImage('${img}')">
+                        </div>
+                    `).join('');
+                }
+
+                const detailsDiv = document.getElementById('car-details');
+                detailsDiv.innerHTML = `
+                    <div class="bg-gray-100 rounded-lg p-6 space-y-3">
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="font-semibold text-gray-700">License:</span>
+                            <span class="text-gray-900">${car.license}</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="font-semibold text-gray-700">Country:</span>
+                            <span class="text-gray-900">${car.country}</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="font-semibold text-gray-700">City:</span>
+                            <span class="text-gray-900">${car.city}</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="font-semibold text-gray-700">Year Built:</span>
+                            <span class="text-gray-900">${car.year_built}</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="font-semibold text-gray-700">Makers:</span>
+                            <span class="text-gray-900">${car.makers}</span>
+                        </div>
+                        ${car.original_make ? `<div class="flex justify-between border-b pb-2"><span class="font-semibold text-gray-700">Original Make:</span><span class="text-gray-900">${car.original_make}</span></div>` : ''}
+                        ${car.original_model ? `<div class="flex justify-between border-b pb-2"><span class="font-semibold text-gray-700">Original Model:</span><span class="text-gray-900">${car.original_model}</span></div>` : ''}
+                    </div>
+                `;
+
+                if (car.description) {
+                    document.getElementById('car-description').innerHTML = `<p class="leading-relaxed">${car.description}</p>`;
+                } else {
+                    document.getElementById('description-section').classList.add('hidden');
+                }
+
+                if (car.blueprints) {
+                    document.getElementById('blueprints-section').classList.remove('hidden');
+                    document.getElementById('blueprints-link').href = car.blueprints;
+                }
+
+                const cars = await carsAPI.getAll({ country: car.country });
+                const relatedCars = cars.filter(c => c.id !== carId).slice(0, 3);
+                const relatedDiv = document.getElementById('related-cars');
+                relatedDiv.innerHTML = relatedCars.map(c => `
+                    <a href="car-detail.html?id=${c.id}" class="block bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <div class="h-48 bg-gray-200 flex items-center justify-center">
+                            ${c.images && c.images.length > 0 ? `<img src="${c.images[0]}" alt="${c.title}" class="w-full h-full object-cover">` : '<i class="fas fa-car text-4xl text-gray-400"></i>'}
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg text-gray-900 mb-2">${c.title}</h3>
+                            <p class="text-gray-600 text-sm">${c.city}, ${c.country}</p>
+                        </div>
+                    </a>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading car:', error);
+                document.getElementById('loading-state').innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-exclamation-circle text-4xl text-red-600 mb-4"></i>
+                        <p class="text-gray-600">Failed to load wirecar details</p>
+                        <a href="cars.html" class="text-blue-600 hover:text-blue-800 mt-4 inline-block">Back to Gallery</a>
+                    </div>
+                `;
+            }
+        }
+
+        window.changeMainImage = function(imageUrl) {
+            document.getElementById('main-image').innerHTML = `<img src="${imageUrl}" alt="Wirecar" class="w-full h-full object-cover">`;
+        };
+
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        loadCarDetails();
+    </script>
+</body>
+</html>
